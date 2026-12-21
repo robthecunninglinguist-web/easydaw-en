@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyDAW, essai dans le navigateur</title>
-<meta name="claude:search" content="Un simulateur de groovebox, simple à démarrer et profonde à explorer, qui joue dans le navigateur : un petit écran en niveaux de gris, huit gros pads colorés, une piste batterie et une piste basse, seize pas et des boutons PLAY, STOP, REC. On lance un rythme, on tape les pads et on allume des pas comme sur une boîte à rythmes.">
+<title>EasyDAW, try it in the browser</title>
+<meta name="claude:search" content="A groovebox simulator, simple to start and deep to explore, that plays in the browser: a small greyscale screen, eight big coloured pads, a drum track and a bass track, sixteen steps and PLAY, STOP, REC buttons. You start a beat, tap the pads and light up steps as on a drum machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -47,49 +47,49 @@ kbd{font:600 14px ui-monospace,monospace;background:#0002;padding:1px 6px;border
 <body>
 <main>
 <h1>EasyDAW</h1>
-<p>Le vrai programme de la groovebox, qui tourne ici dans le navigateur, sans la SmplTrek. Appuie sur <b>Démarrer</b>, puis sur <b>PLAY</b>. Comme sur la machine, la rangée du haut choisit la piste (batterie, basse, nappe, piano et trois voix) et les 8 pads du bas jouent ses sons.</p>
+<p>The groovebox's real program, running here in the browser, without the SmplTrek. Press <b>Start</b>, then <b>PLAY</b>. As on the unit, the top row picks the track (drums, bass, pad, piano and three voices) and the 8 bottom pads play its sounds.</p>
 
 <div class="unit off" id="unit">
-  <button id="start">Démarrer (avec le son)</button>
+  <button id="start">Start (with sound)</button>
   <div class="top">
-    <canvas id="screen" width="128" height="128" aria-label="L'écran de la machine"></canvas>
+    <canvas id="screen" width="128" height="128" aria-label="The unit's screen"></canvas>
     <div class="ctrl">
       <button class="big" data-key="22">▶ PLAY</button>
       <button class="big" data-key="29">■ STOP</button>
       <button class="big" data-key="26">● REC</button>
       <button class="big" data-key="30">CLR</button>
-      <button data-key="24">◀ pas</button>
-      <button data-key="18">pas ▶</button>
-      <button data-key="8">◀ mesure</button>
-      <button data-key="9">mesure ▶</button>
+      <button data-key="24">◀ step</button>
+      <button data-key="18">step ▶</button>
+      <button data-key="8">◀ bar</button>
+      <button data-key="9">bar ▶</button>
       <button data-key="16">octave −</button>
       <button data-key="31">octave +</button>
-      <button data-key="17">▲ son</button>
-      <button data-key="25">▼ son</button>
-      <button data-key="20">? aide (F3)</button>
-      <button data-key="27">⌂ morceaux (F4)</button>
-      <button data-key="21">FX global (F7) · tenir + TRK : mute</button>
-      <button data-key="28">✎ instrument (F8) · tenir : sons</button>
-      <button data-fkey="30">↶ annuler (FUNC + CLR)</button>
-      <button data-fkey="23">↷ refaire (FUNC + OK)</button>
+      <button data-key="17">▲ sound</button>
+      <button data-key="25">▼ sound</button>
+      <button data-key="20">? help (F3)</button>
+      <button data-key="27">⌂ songs (F4)</button>
+      <button data-key="21">global FX (F7) · hold + TRK: mute</button>
+      <button data-key="28">✎ instrument (F8) · hold: sounds</button>
+      <button data-fkey="30">↶ undo (FUNC + CLR)</button>
+      <button data-fkey="23">↷ redo (FUNC + OK)</button>
       <button data-key="23" style="grid-column:span 2">OK</button>
-      <div class="tempo"><button data-turn="4" data-by="-5" aria-label="Tempo plus lent">−</button><span>VALUE (volume de la piste)</span><button data-turn="4" data-by="5" aria-label="Tempo plus vite">+</button></div>
-      <div class="tempo"><button data-turn="0" data-by="-1" aria-label="Plus grave">−</button><span>bouton A (VOLUME ; groupe : 1er)</span><button data-turn="0" data-by="1" aria-label="Plus aigu">+</button></div>
-      <div class="tempo"><button data-turn="1" data-by="-1" aria-label="Moins d'écho">−</button><span>bouton B (PAN ; groupe : 2e)</span><button data-turn="1" data-by="1" aria-label="Plus d'écho">+</button></div>
-      <div class="tempo"><button data-turn="2" data-by="-1" aria-label="Plus court">−</button><span>bouton C (GRAVE ; groupe : 3e)</span><button data-turn="2" data-by="1" aria-label="Plus long">+</button></div>
-      <div class="tempo"><button data-turn="3" data-by="-3" aria-label="Filtre plus fermé">−</button><span>bouton D (AIGU ; groupe : 4e)</span><button data-turn="3" data-by="3" aria-label="Filtre plus ouvert">+</button></div>
-      <div class="tempo"><button data-func="4" data-by="-2" aria-label="Moins de swing">−</button><span>swing (FUNC + VALUE)</span><button data-func="4" data-by="2" aria-label="Plus de swing">+</button></div>
-      <div class="tempo"><button data-func="0" data-by="-1" aria-label="Plus doux">−</button><span>FUNC + A (base : hauteur ; crayon : force)</span><button data-func="0" data-by="1" aria-label="Plus fort">+</button></div>
-      <div class="tempo"><button data-func="2" data-by="-1" aria-label="Moins d'effet 1">−</button><span>FUNC + C (base : durée ; crayon : effet 1)</span><button data-func="2" data-by="1" aria-label="Plus d'effet 1">+</button></div>
-      <div class="tempo"><button data-func="3" data-by="-1" aria-label="Moins d'effet 2">−</button><span>FUNC + D (base : filtre ; crayon : effet 2)</span><button data-func="3" data-by="1" aria-label="Plus d'effet 2">+</button></div>
-      <div class="tempo"><button data-func="1" data-by="-1" aria-label="Moins de réverb">−</button><span>FUNC + B (base : écho ; crayon : réverb / flou)</span><button data-func="1" data-by="1" aria-label="Plus de réverb">+</button></div>
-      <button data-fkey="17">copier la mesure (FUNC + ▲ ; GLOBAL : le bloc)</button><button data-fkey="25">la coller (FUNC + ▼)</button>
-      <button data-fkey="26">micro (REC tenu)</button>
-      <button data-key="0">A appuyé (groupe)</button><button data-key="1">B appuyé (groupe)</button><button data-key="2">C appuyé (groupe)</button><button data-key="3">D appuyé (groupe)</button><button data-key="4">VALUE appuyé (mix de la piste)</button>
-            <button id="trackmode" type="button">réglages d'une piste : puis tape une piste (TRK tenu)</button>
-      <button id="mutemode" type="button">on / off d'une piste : puis tape une piste (F7 tenu + TRK)</button>
-      <button id="stepmode" type="button">régler un pas : tape un pas, tourne les boutons, retape-le (STEP tenu)</button>
-      <button id="lenmode" type="button">longueur : puis tape le pas de la fin, 1 à 16 (FUNC + PAS)</button>
+      <div class="tempo"><button data-turn="4" data-by="-5" aria-label="Slower tempo">−</button><span>VALUE (track volume)</span><button data-turn="4" data-by="5" aria-label="Faster tempo">+</button></div>
+      <div class="tempo"><button data-turn="0" data-by="-1" aria-label="Lower">−</button><span>knob A (VOLUME; group: 1st)</span><button data-turn="0" data-by="1" aria-label="Higher">+</button></div>
+      <div class="tempo"><button data-turn="1" data-by="-1" aria-label="Less echo">−</button><span>knob B (PAN; group: 2nd)</span><button data-turn="1" data-by="1" aria-label="More echo">+</button></div>
+      <div class="tempo"><button data-turn="2" data-by="-1" aria-label="Shorter">−</button><span>knob C (LOW; group: 3rd)</span><button data-turn="2" data-by="1" aria-label="Longer">+</button></div>
+      <div class="tempo"><button data-turn="3" data-by="-3" aria-label="Filter more closed">−</button><span>knob D (HIGH; group: 4th)</span><button data-turn="3" data-by="3" aria-label="Filter more open">+</button></div>
+      <div class="tempo"><button data-func="4" data-by="-2" aria-label="Less swing">−</button><span>swing (FUNC + VALUE)</span><button data-func="4" data-by="2" aria-label="More swing">+</button></div>
+      <div class="tempo"><button data-func="0" data-by="-1" aria-label="Softer">−</button><span>FUNC + A (base: pitch; pencil: velocity)</span><button data-func="0" data-by="1" aria-label="Louder">+</button></div>
+      <div class="tempo"><button data-func="2" data-by="-1" aria-label="Less effect 1">−</button><span>FUNC + C (base: length; pencil: effect 1)</span><button data-func="2" data-by="1" aria-label="More effect 1">+</button></div>
+      <div class="tempo"><button data-func="3" data-by="-1" aria-label="Less effect 2">−</button><span>FUNC + D (base: filter; pencil: effect 2)</span><button data-func="3" data-by="1" aria-label="More effect 2">+</button></div>
+      <div class="tempo"><button data-func="1" data-by="-1" aria-label="Less reverb">−</button><span>FUNC + B (base: echo; pencil: reverb / blur)</span><button data-func="1" data-by="1" aria-label="More reverb">+</button></div>
+      <button data-fkey="17">copy the bar (FUNC + ▲; GLOBAL: the block)</button><button data-fkey="25">paste it (FUNC + ▼)</button>
+      <button data-fkey="26">mic (REC held)</button>
+      <button data-key="0">A pushed (group)</button><button data-key="1">B pushed (group)</button><button data-key="2">C pushed (group)</button><button data-key="3">D pushed (group)</button><button data-key="4">VALUE pushed (track mix)</button>
+            <button id="trackmode" type="button">a track's settings: then tap a track (TRK held)</button>
+      <button id="mutemode" type="button">a track on / off: then tap a track (F7 held + TRK)</button>
+      <button id="stepmode" type="button">set a step: tap a step, turn the knobs, tap it again (STEP held)</button>
+      <button id="lenmode" type="button">length: then tap the last step, 1 to 16 (FUNC + STEP)</button>
       <p id="msg" aria-live="polite"></p>
     </div>
   </div>
@@ -98,28 +98,28 @@ kbd{font:600 14px ui-monospace,monospace;background:#0002;padding:1px 6px;border
 </div>
 
 <div class="help">
-  <p>Ta musique (pas, réglages, mouvements) est gardée dans ce navigateur, à chaque STOP et toutes les 5 secondes : tu la retrouves en revenant sur la page. <button id="forget" type="button" style="min-height:36px;font-size:15px;padding:0 14px">Repartir de zéro</button></p>
-  <p><b>Au clavier :</b></p>
+  <p>Your music (steps, settings, motion) is kept in this browser, on every STOP and every 5 seconds: you get it back when you return to the page. <button id="forget" type="button" style="min-height:36px;font-size:15px;padding:0 14px">Start from scratch</button></p>
+  <p><b>On the keyboard:</b></p>
   <ul>
-    <li><kbd>A</kbd> <kbd>Z</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> : les 8 pads du bas</li>
-    <li><kbd>1</kbd> à <kbd>7</kbd> : choisir la piste</li>
-    <li><b>Pour revenir à l'écran de base</b> : rappuie sur la touche qui a ouvert le menu.</li>
-    <li><b>Écran de base</b> : les boutons A à D sont <b>libres</b> : tourne un réglage dans un menu, puis FUNC + A (B, C, D) l'y met. <b>VALUE</b> = le mix de la piste : tourné, le volume ; appuyé, VOLUME, PAN, GRAVE, AIGU. Les deux boutons sous l'écran (◀ ▶ mesure) changent de mesure. <b>CLR</b> : une fois, la ligne choisie ; deux fois, les automations de la piste ; tenu, toute la mesure (OUI / NON).</li>
-    <li><b>3 menus par piste</b> : toucher un pad TRK montre la séquence de la piste ; le toucher encore ouvre ses menus et passe de <b>PISTE</b> (le son de la piste, le même sur les 7 : A FILTRE, B ESPACE, C DYNAMIQUE, D SALE) à <b>SYNTHESE</b> (l'instrument) puis <b>MIDI</b> (les notes : HAUTEUR, DUREE, FORCE, arpège, écho). A-D appuyé ouvre le groupe ; TRK tenu referme les menus. <b>✎</b> (F8) : la liste des sons de la piste.</li>
-    <li><b>⚙ morceau</b> (F7) : EFFETS (▲ créatifs : filtre, triture, bégaie, dub ; ▼ mastering : compresseur, limiteur, grave, aigu), MORCEAU (tempo, swing, volume, écho), GAMME ; ◀ ▶ et les boutons sous l'écran changent de page. Tous les réglages vont de 0 à 32.</li>
-    <li><b>⌂</b> (F4) : TOUT LE MORCEAU (les 7 pistes ; ▲ ▼ choisit la piste, ◀ ▶ son instrument) ; <b>tenu</b> : les sons enregistrés.</li>
-    <li><b>Régler un seul pas</b> (sur la machine : <b>tenir un pas</b> STEP et tourner un bouton) : le réglage ne vaut que pour ce pas, avec ou sans note, à l'arrêt aussi ; CLR pendant qu'on tient le pas efface ses réglages. Un pas tapé et lâché pose ou ôte une note, comme avant.</li>
-    <li><b>On / off</b> : garder <b>⚙</b> (F7) appuyé et toucher un pad TRK éteint ou rallume sa piste ; tenir le pad TRK la met en <b>solo</b> (sur la machine). Une piste éteinte a son pad TRK presque noir, et un pointillé sous le nom en haut de l'écran dit qu'une autre piste est éteinte ou en solo.</li>
-    <li><b>?</b> (F3) : l'aide de l'écran affiché ; <b>tenu</b> : les MORCEAUX (REC y fait un export WAV, sur la machine). FUNC tapé seul montre ce que FUNC change.</li>
-    <li><b>LOOPER</b> (TRK 7) : 8 boucles, une par pad du bas. Sur la machine, pad tenu + REC (ou REC allumé + pad vide) enregistre sa boucle, calée au temps 1 de la mesure suivante, avec un pas posé tout seul ; un pad la joue tant qu'on le tient ; chaque pas la relance depuis son début ; STOP arrête tout ; CLR + pad la vide. Ici, sans micro, les pads restent vides.</li>
-    <li><b>envers</b> (pad de voix tenu + bouton A appuyé, sur la machine) : le son joué à l'envers.</li>
-    <li>Instruments : batterie BATTERIE, TECHNO, BIP, ANALOG, PERCUS, NATURE ; basse BASSE, ACIDE, DOUCE, PINCEE, CONTREBAS, TUBA, puis 8B CARRE, 8B ONDE, 8B ESCALIER (8 bits) ; piano (TRK 3) PIANO, RHODES, CLAVINET, CLOCHES, MARIMBA, KALIMBA ; nappe (TRK 4) NAPPE, CORDES, ORGUE, CHOEUR, FLUTE, CLARINET, HAUTBOIS, SAXO. Voix : SPLIT (TRK 5) coupe le son en 8, KEY (TRK 6) le joue comme un clavier avec le granulaire, LOOPER (TRK 7) a 8 boucles, jouées tant qu'on tient le pad ou relancées par chaque pas.</li>
-    <li><b>morceaux</b> (F3 tenu) puis un pas de 1 à 16 (ou les flèches et OK) : changer de morceau ; CLR deux fois efface le morceau choisi (ici, seul le morceau 1 est encore là à la visite suivante)</li>
-    <li><kbd>Espace</kbd> : PLAY ou STOP, <kbd>Entrée</kbd> : REC</li>
-    <li><kbd>←</kbd> <kbd>→</kbd> : volume de la piste (VALUE), <kbd>Tab</kbd> : un pas de plus sur la ligne choisie ; les chiffres 1-7 : les pistes</li>
-    <li><b>A B C D</b> : les réglages du groupe ouvert, ou ceux qu'on y a mis ; <b>A-D appuyé</b> : un groupe de 4 réglages. Jouer un pad puis toucher un pas : la note garde la force et la durée jouées. ◀ ▶ : pas de la ligne, FUNC + ◀ ▶ : l'étirer (12 = triolets).</li>
-    <li>Pour enregistrer : <b>REC</b> (même à l'arrêt, ça démarre avec PLAY), puis joue les pads et tourne les boutons. Hors REC, tourner un bouton efface ses mouvements.</li>
-    <li>Le micro ne marche que sur la machine : ici, <b>micro</b> (REC tenu) montre l'écran d'enregistrement, mais aucun son n'arrive.</li>
+    <li><kbd>A</kbd> <kbd>Z</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>: the 8 bottom pads</li>
+    <li><kbd>1</kbd> to <kbd>7</kbd>: pick the track</li>
+    <li><b>To go back to the base screen</b>: press the key that opened the menu again.</li>
+    <li><b>Base screen</b>: knobs A to D are <b>free</b>: turn a setting in a menu, then FUNC + A (B, C, D) puts it there. <b>VALUE</b> = the track's mix: turned, the volume; pushed, VOLUME, PAN, LOW, HIGH. The two keys under the screen (◀ ▶ bar) change bar. <b>CLR</b>: once, the chosen row; twice, the track's automation; held, the whole bar (YES / NO).</li>
+    <li><b>3 menus per track</b>: tapping a TRK pad shows the track's sequence; tapping it again opens its menus and goes from <b>TRACK</b> (the track's sound, the same on all 7: A FILTER, B SPACE, C DYNAMICS, D DIRT) to <b>SYNTH</b> (the instrument) then <b>MIDI</b> (the notes: PITCH, GATE, VELO, arpeggio, echo). A-D pushed opens the group; TRK held closes the menus. <b>✎</b> (F8): the track's sound list.</li>
+    <li><b>⚙ song</b> (F7): EFFECTS (▲ creative: filter, mangle, stutter, dub; ▼ mastering: compressor, limiter, low, high), SONG (tempo, swing, volume, echo), SCALE; ◀ ▶ and the keys under the screen change page. Every setting goes from 0 to 32.</li>
+    <li><b>⌂</b> (F4): WHOLE SONG (the 7 tracks; ▲ ▼ picks the track, ◀ ▶ its instrument); <b>held</b>: the recorded sounds.</li>
+    <li><b>Set a single step</b> (on the unit: <b>hold a STEP</b> and turn a knob): the setting only applies to that step, with or without a note, when stopped too; CLR while holding the step clears its settings. A step tapped and released places or removes a note, as before.</li>
+    <li><b>On / off</b>: keep <b>⚙</b> (F7) pressed and tap a TRK pad to turn its track off or back on; holding the TRK pad puts it in <b>solo</b> (on the unit). A track that is off has its TRK pad almost black, and a dotted line under the name at the top of the screen says another track is off or soloed.</li>
+    <li><b>?</b> (F3): help for the screen shown; <b>held</b>: the SONGS (REC there does a WAV export, on the unit). FUNC tapped alone shows what FUNC changes.</li>
+    <li><b>LOOPER</b> (TRK 7): 8 loops, one per bottom pad. On the unit, pad held + REC (or REC on + empty pad) records its loop, locked to beat 1 of the next bar, with a step placed by itself; a pad plays it as long as you hold it; each step restarts it from its start; STOP stops everything; CLR + pad empties it. Here, without a mic, the pads stay empty.</li>
+    <li><b>reverse</b> (voice pad held + knob A pushed, on the unit): the sound played backwards.</li>
+    <li>Instruments: drums DRUMS, TECHNO, BLIP, ANALOG, PERC, NATURE; bass BASS, ACID, SOFT, PLUCK, UPRIGHT, TUBA, then 8B SQUARE, 8B WAVE, 8B STAIRS (8-bit); piano (TRK 3) PIANO, RHODES, CLAVINET, BELLS, MARIMBA, KALIMBA; pad (TRK 4) PAD, STRINGS, ORGAN, CHOIR, FLUTE, CLARINET, OBOE, SAX. Voices: SPLIT (TRK 5) cuts the sound into 8, KEY (TRK 6) plays it like a keyboard with the granular engine, LOOPER (TRK 7) has 8 loops, played while you hold the pad or restarted by each step.</li>
+    <li><b>songs</b> (F3 held) then a step from 1 to 16 (or the arrows and OK): change song; CLR twice clears the chosen song (here, only song 1 is still there on the next visit)</li>
+    <li><kbd>Space</kbd>: PLAY or STOP, <kbd>Enter</kbd>: REC</li>
+    <li><kbd>←</kbd> <kbd>→</kbd>: track volume (VALUE), <kbd>Tab</kbd>: one more step on the chosen row; digits 1-7: the tracks</li>
+    <li><b>A B C D</b>: the settings of the open group, or the ones you put there; <b>A-D pushed</b>: a group of 4 settings. Play a pad then tap a step: the note keeps the velocity and length played. ◀ ▶: the row's steps, FUNC + ◀ ▶: stretch it (12 = triplets).</li>
+    <li>To record: <b>REC</b> (even when stopped, it starts with PLAY), then play the pads and turn the knobs. Outside REC, turning a knob clears its motion.</li>
+    <li>The mic only works on the unit: here, <b>mic</b> (REC held) shows the recording screen, but no sound comes in.</li>
   </ul>
 </div>
 </main>
@@ -129,7 +129,7 @@ kbd{font:600 14px ui-monospace,monospace;background:#0002;padding:1px 6px;border
 const $ = (id) => document.getElementById(id);
 const SIZE = 128, LED_PAD = 0, LED_KEY = 64, STEP1 = 32, MAX = 10;
 // The pads printed TRK 1 to TRK 8 on the unit, as the app numbers them, with each drum's name.
-const TRACKS = ["BATTERIE", "BASSE", "PIANO", "NAPPE", "SPLIT", "KEY", "LOOPER"];
+const TRACKS = ["DRUMS", "BASS", "PIANO", "PAD", "SPLIT", "KEY", "LOOPER"];
 const UPPER = [1, 3, 5, 7, 9, 11, 13].map((id, i) => [id, TRACKS[i] || "TRK " + (i + 1)]);
 const PADS = [0, 2, 4, 6, 8, 10, 12, 14].map((id, i) => [id, String(i + 1)]);
 const PADKEYS = "azerqsdf";
@@ -176,12 +176,12 @@ function keptFiles() {
 }
 $("forget").addEventListener("click", () => {
   try { localStorage.removeItem(STORE); } catch (e) { /* nothing to forget */ }
-  say("Morceau effacé : au prochain démarrage, le rythme de départ revient.");
+  say("Song cleared: on the next start, the starter beat comes back.");
 });
 
 async function start() {
   try {
-    say("Chargement…");
+    say("Loading…");
     audio = audio || new AudioContext({ sampleRate: 48000, latencyHint: "interactive" });
     await audio.resume();
     await audio.audioWorklet.addModule("worklet.mjs");
@@ -190,14 +190,14 @@ async function start() {
     node.port.onmessage = ({ data }) => {
       if (data.song) keep(data.song);
       if (data.canvas) show(data);
-      if (data.stopped) say("Le programme s'est arrêté : " + data.stopped);
+      if (data.stopped) say("The program stopped: " + data.stopped);
     };
     node.connect(audio.destination);
     unit.classList.remove("off");
     $("start").hidden = true;
     say("");
   } catch (e) {
-    say("Impossible de démarrer ici : " + e.message);
+    say("Can't start here: " + e.message);
   }
 }
 $("start").addEventListener("click", start);
@@ -220,7 +220,7 @@ function press(el, down) {
   }
   if (stepMode && down && el.dataset.key !== undefined && +el.dataset.key >= STEP1 && +el.dataset.key < STEP1 + 16) {
     const k = +el.dataset.key;
-    if (stepHeld < 0) { stepHeld = k; send("key", k, true); el.classList.add("on"); say("Pas " + (k - STEP1 + 1) + " tenu : tourne les boutons, puis retape-le."); }
+    if (stepHeld < 0) { stepHeld = k; send("key", k, true); el.classList.add("on"); say("Step " + (k - STEP1 + 1) + " held: turn the knobs, then tap it again."); }
     else { send("key", stepHeld, false); document.querySelectorAll(".step.on").forEach((e) => e.classList.remove("on")); stepHeld = -1; stepMode = false; $("stepmode").classList.remove("on"); }
     return;
   }
