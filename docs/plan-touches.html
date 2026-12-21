@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyDAW : la carte des touches</title>
-<meta name="claude:search" content="Schéma de la SmplTrek avec l'application EasyDAW : chaque touche, bouton rotatif et pad, avec son rôle en appui court, appui long et avec FUNC. Un code couleur montre ce qui est déjà fait, ce qui est prévu et les raccourcis encore libres. Plan de commandes d'une groovebox simple à démarrer et profonde à explorer.">
+<title>EasyDAW: the key map</title>
+<meta name="claude:search" content="Diagram of the SmplTrek with the EasyDAW app: every key, knob and pad, with its role on a short press, a long press and with FUNC. A colour code shows what is already done, what is planned and the shortcuts still free. Control map of a groovebox that is simple to start and deep to explore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -41,50 +41,50 @@ td:first-child{font-weight:600;white-space:nowrap}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>EasyDAW : chaque touche</h1>
-  <p>Deux doigts au plus. Un menu ouvert reste ouvert jusqu'à une autre touche : on peut jouer et tourner en même temps. On sort d'un écran en rappuyant sur sa touche. Les boutons A-D par écran : voir la <a href="https://claude.ai/artifact/HyVATMCCk5jkVrXLs731Dy">carte des encodeurs</a>.</p>
-  <div class="legend"><span><i class="dot d"></i>en place</span><span><i class="dot f"></i>libre</span></div>
+  <h1>EasyDAW: every key</h1>
+  <p>Two fingers at most. An open menu stays open until another key: you can play and turn at the same time. You leave a screen by pressing its key again. Knobs A-D per screen: see the <a href="https://claude.ai/artifact/HyVATMCCk5jkVrXLs731Dy">encoder map</a>.</p>
+  <div class="legend"><span><i class="dot d"></i>in place</span><span><i class="dot f"></i>free</span></div>
 </div></header>
 
 <main class="wrap">
   <section class="stage">
-    <svg id="panel" viewBox="0 0 310 365" role="img" aria-label="Dessin de la SmplTrek avec le rôle de chaque commande"></svg>
+    <svg id="panel" viewBox="0 0 310 365" role="img" aria-label="Drawing of the SmplTrek with the role of each control"></svg>
     <div>
-      <h2 style="margin-top:0">Encore libres</h2>
+      <h2 style="margin-top:0">Still free</h2>
       <div class="free-list" id="free"></div>
     </div>
   </section>
 
-  <h2>Touche par touche</h2>
-  <table class="stack"><thead><tr><th>Commande</th><th>Appui court</th><th>Appui long</th><th>Avec FUNC</th></tr></thead><tbody id="rows"></tbody></table>
-  <p class="note">CLR partout : 1 fois = la sélection, 2 fois = les automations, tenu = toute la mesure (demande OUI / NON). Dans les listes, tenu = supprimer.</p>
+  <h2>Key by key</h2>
+  <table class="stack"><thead><tr><th>Control</th><th>Short press</th><th>Long press</th><th>With FUNC</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note">CLR everywhere: once = the selection, twice = the automation, held = the whole bar (asks YES / NO). In lists, held = delete.</p>
 </main>
 
 <script>
 {
 // status: d done, p planned, f free
 const rows = [
-  ["F1 FUNC", [["touché seul : l'aide des raccourcis","d"]], [["tenu + une touche : raccourci caché","d"]], []],
-  ["F2 REC", [["enregistrer notes et boutons","d"],["morceaux : exporter en WAV","d"]], [["micro : batterie, puis toucher le pad ; voix : le pad choisi (ou pad tenu + REC) ; LOOPER pad 8 : CHANSON (REC = fin)","d"]], [["prêt à enregistrer la sortie (PLAY lance, STOP finit)","d"]]],
-  ["F3", [["aide de l'écran","d"]], [["charge du processeur","d"]], [["libre","f"]]],
-  ["F4", [["morceaux (64) ; puis les touches sous l'écran : enregistrements","d"]], [["libre","f"]], [["libre","f"]]],
-  ["F5 PLAY", [["lecture ; pad tenu : cette note revient","d"]], [["libre","f"]], [["libre","f"]]],
-  ["F6 STOP", [["arrêt ; pad tenu en lecture : cette note en pause","d"]], [["libre","f"]], [["libre","f"]]],
-  ["F7", [["GLOBAL : le morceau ; TRK = muet / remis, tenu = elle seule ; sous l'écran : blocs, OK on / off, FUNC + ▲ / ▼ copie / colle un bloc","d"]], [["+ TRK : muet / solo","d"]], [["libre","f"]]],
-  ["F8", [["le son de la piste : kits ; TRK 2-4 : toutes les basses, pianos, nappes ; voix : découpes, boucles","d"]], [["sons enregistrés","d"]], [["libre","f"]]],
-  ["Sous l'écran", [["mesure (1 à 4) ; GLOBAL : bloc ; F4 : enregistrements","d"]], [["libre","f"]], [["libre","f"]]],
-  ["◀ ▶", [["libres ; STEP tenu : DUREE de la note","d"]], [], [["libre","f"]]],
-  ["▲ ▼", [["la ligne (le son) ; STEP tenu : FORCE de la note","d"]], [], [["▲ copier la mesure (GLOBAL : le bloc), ▼ la coller","d"]]],
-  ["OK", [["page vide après la dernière mesure : l'ajouter ; dernière : l'enlever","d"]], [["libre","f"]], [["refaire","d"]]],
-  ["CLR", [["effacer (voir plus bas)","d"]], [["toutes les notes de la mesure (OUI / NON)","d"]], [["annuler","d"]]],
-  ["VALUE", [["tourné : volume de la piste ; appuyé : son mix (VOLUME PAN GRAVE AIGU), partout","d"]], [["libre","f"]], [["libre","f"]]],
-  ["A-D", [["dans un menu : ses 4 réglages ; hors menu : libres (ceux qu'on y a mis) ; appuyés : groupe A, B, C ou D","d"]], [["tenu : le groupe comme au début","d"]], [["y mettre le dernier réglage tourné ; tenu : le bouton comme avant","d"]]],
-  ["STEP 1-16", [["poser / ôter une note","d"]], [["édition des pas sur la séquence : ▲▼ FORCE, ◀▶ DUREE ; A NOTE (HAUTEUR, DECAL), B REPETE (roulement), C LIGNE (pas, étirer, décaler, miroir), D MESURE (décaler, transposer, miroir, haut/bas)","d"]], [["libre","f"]]],
-  ["Octave − +", [["octave des pads ; batterie : pas 17-64","d"]], [], [["libre","f"]]],
-  ["TRK 1-7", [["choisir la piste, voir sa séquence (couleurs de l'arc-en-ciel ; muette : blanche) ; encore : ses menus PISTE, SYNTHESE, MIDI","d"]], [["ferme les menus : la séquence","d"]], [["libre","f"]]],
-  ["8 pads", [["jouer (sensibles à la force)","d"]], [["batterie + A-D : ce son seul ; + STOP / PLAY : pause / reprise ; + CLR : ses notes ; voix + REC : enregistrer","d"]], []],
+  ["F1 FUNC", [["tapped alone: the shortcuts' help","d"]], [["held + a key: hidden shortcut","d"]], []],
+  ["F2 REC", [["record notes and knobs","d"],["songs: export to WAV","d"]], [["mic: drums, then tap the pad; voices: the chosen pad (or pad held + REC); LOOPER pad 8: SONG (REC = end)","d"]], [["ready to record the output (PLAY starts, STOP finishes)","d"]]],
+  ["F3", [["screen help","d"]], [["processor load","d"]], [["free","f"]]],
+  ["F4", [["songs (64); then the keys under the screen: recordings","d"]], [["free","f"]], [["free","f"]]],
+  ["F5 PLAY", [["play; pad held: that note comes back","d"]], [["free","f"]], [["free","f"]]],
+  ["F6 STOP", [["stop; pad held during playback: that note paused","d"]], [["free","f"]], [["free","f"]]],
+  ["F7", [["GLOBAL: the song; TRK = mute / unmute, held = solo; under the screen: blocks, OK on / off, FUNC + ▲ / ▼ copies / pastes a block","d"]], [["+ TRK: mute / solo","d"]], [["free","f"]]],
+  ["F8", [["the track's sound: kits; TRK 2-4: all the basses, pianos, pads; voices: slices, loops","d"]], [["recorded sounds","d"]], [["free","f"]]],
+  ["Under the screen", [["bar (1 to 4); GLOBAL: block; F4: recordings","d"]], [["free","f"]], [["free","f"]]],
+  ["◀ ▶", [["free; STEP held: the note's GATE","d"]], [], [["free","f"]]],
+  ["▲ ▼", [["the row (the sound); STEP held: the note's VELO","d"]], [], [["▲ copy the bar (GLOBAL: the block), ▼ paste it","d"]]],
+  ["OK", [["empty page after the last bar: add it; last one: remove it","d"]], [["free","f"]], [["redo","d"]]],
+  ["CLR", [["clear (see below)","d"]], [["all the notes of the bar (YES / NO)","d"]], [["undo","d"]]],
+  ["VALUE", [["turned: track volume; pushed: its mix (VOLUME PAN LOW HIGH), everywhere","d"]], [["free","f"]], [["free","f"]]],
+  ["A-D", [["in a menu: its 4 settings; outside a menu: free (whatever you put there); pushed: group A, B, C or D","d"]], [["held: the group to default","d"]], [["put the last turned setting there; held: the knob as before","d"]]],
+  ["STEP 1-16", [["place / remove a note","d"]], [["step editing on the sequence: ▲▼ VELO, ◀▶ GATE; A NOTE (PITCH, NUDGE), B REPEAT (roll), C ROW (steps, stretch, shift, mirror), D BAR (shift, transpose, mirror, up/down)","d"]], [["free","f"]]],
+  ["Octave − +", [["pads' octave; drums: steps 17-64","d"]], [], [["free","f"]]],
+  ["TRK 1-7", [["pick the track, see its sequence (rainbow colours; muted: white); again: its TRACK, SYNTH, MIDI menus","d"]], [["closes the menus: the sequence","d"]], [["free","f"]]],
+  ["8 pads", [["play (velocity-sensitive)","d"]], [["drums + A-D: that sound only; + STOP / PLAY: pause / resume; + CLR: its notes; voices + REC: record","d"]], []],
 ];
-const free = ["F3 + FUNC","F4 long","F4 + FUNC","PLAY long","STOP long","F7 + FUNC","F8 + FUNC","OK long","VALUE long","STEP + FUNC","Octave + FUNC","Sous l'écran : long","TRK + FUNC"];
+const free = ["F3 + FUNC","F4 long","F4 + FUNC","PLAY long","STOP long","F7 + FUNC","F8 + FUNC","OK long","VALUE long","STEP + FUNC","Octave + FUNC","Under the screen: long","TRK + FUNC"];
 const tag = ([t,s]) => `<span class="t ${s}">${t}</span>`;
 const cell = a => a.length ? a.map(tag).join("<br>") : "";
 document.getElementById("rows").innerHTML = rows.map(([n,a,b,c]) => `<tr><td>${n}</td><td>${cell(a)}</td><td>${cell(b)}</td><td>${cell(c)}</td></tr>`).join("");
@@ -94,33 +94,33 @@ document.getElementById("free").innerHTML = free.map(x=>`<span>${x}</span>`).joi
 const C = {d:"#1f9d6b", p:"#ff7a1a", f:"none"};
 const T = -14, y = v => v + T;
 let s = `<rect x="4" y="4" width="302" height="357" rx="14" fill="#2a2e35"/>
-<rect x="118" y="${y(62)}" width="74" height="74" rx="3" fill="#0c0d10"/><text x="155" y="${y(102)}" fill="#7f8a99" font-size="7" text-anchor="middle">écran</text>`;
+<rect x="118" y="${y(62)}" width="74" height="74" rx="3" fill="#0c0d10"/><text x="155" y="${y(102)}" fill="#7f8a99" font-size="7" text-anchor="middle">screen</text>`;
 const lab = (x, yy, t, size=5.2, fill="#e9eef5") => `<text x="${x}" y="${yy}" fill="${fill}" font-size="${size}" text-anchor="middle" font-family="Inter,sans-serif">${t}</text>`;
 const key = (x, yy, w, h, st, face, under, r=3) => {
   const free = st === "f";
   return `<rect x="${x-w/2}" y="${y(yy)-h/2}" width="${w}" height="${h}" rx="${r}" fill="${free?"#3a404a":C[st]}" ${free?'stroke="#9aa6b6" stroke-dasharray="2 1.5" stroke-width="0.8"':''}/>` +
     lab(x, y(yy)+1.8, face, 5.4, "#fff") + (under ? lab(x, y(yy)+h/2+5.5, under, 4.4, "#c9d3df") : "");
 };
-const fk = [[98,174,"F1","FUNC","d"],[135,174,"F2","REC","d"],[172,174,"F3","aide · CPU","d"],[209,174,"F4","morceaux","d"],
-            [98,200,"F5","PLAY","d"],[135,200,"F6","STOP","d"],[172,200,"F7","global · on/off","d"],[209,200,"F8","instru · sons","d"]];
+const fk = [[98,174,"F1","FUNC","d"],[135,174,"F2","REC","d"],[172,174,"F3","help · CPU","d"],[209,174,"F4","songs","d"],
+            [98,200,"F5","PLAY","d"],[135,200,"F6","STOP","d"],[172,200,"F7","global · on/off","d"],[209,200,"F8","instr · sounds","d"]];
 for (const [x,yy,f,u,st] of fk) s += key(x, yy, 30, 12, st, f, u);
-s += key(132,153,22,7,"d","◀","") + key(166,153,22,7,"d","▶","") + lab(149, y(163), "mesure / page", 4.4, "#c9d3df");
+s += key(132,153,22,7,"d","◀","") + key(166,153,22,7,"d","▶","") + lab(149, y(163), "bar / page", 4.4, "#c9d3df");
 for (const [x,yy,f] of [[50,169,"▲"],[31,187,"◀"],[69,187,"▶"],[50,205,"▼"]]) s += key(x, yy, 16, 13, "d", f, "");
-s += lab(50, y(190), "STEP tenu : FORCE / DUREE", 4.2, "#c9d3df") + lab(50, y(218), "ligne ▲▼", 4.2, "#c9d3df");
-s += `<circle cx="248" cy="${y(192)}" r="10" fill="${C.d}"/>` + lab(248, y(194), "CLR", 5.4, "#fff") + lab(248, y(208), "effacer", 4.4, "#c9d3df");
-s += `<circle cx="278" cy="${y(178)}" r="10" fill="${C.d}"/>` + lab(278, y(180), "OK", 5.4, "#fff") + lab(278, y(194), "valider", 4.4, "#c9d3df");
-for (const [n,x,yy,u] of [["A",214,98,"filtre"],["B",245,98,"espace"],["C",214,137,"dynamique"],["D",245,137,"sale"]]) {
+s += lab(50, y(190), "STEP held: VELO / GATE", 4.2, "#c9d3df") + lab(50, y(218), "row ▲▼", 4.2, "#c9d3df");
+s += `<circle cx="248" cy="${y(192)}" r="10" fill="${C.d}"/>` + lab(248, y(194), "CLR", 5.4, "#fff") + lab(248, y(208), "clear", 4.4, "#c9d3df");
+s += `<circle cx="278" cy="${y(178)}" r="10" fill="${C.d}"/>` + lab(278, y(180), "OK", 5.4, "#fff") + lab(278, y(194), "confirm", 4.4, "#c9d3df");
+for (const [n,x,yy,u] of [["A",214,98,"filter"],["B",245,98,"space"],["C",214,137,"dynamics"],["D",245,137,"dirt"]]) {
   s += `<circle cx="${x}" cy="${y(yy)}" r="7" fill="${C.d}"/>` + lab(x, y(yy)+1.8, n, 5.6, "#fff") + lab(x, y(yy)+13, u, 4.6, "#bfeedd");
 }
 s += `<circle cx="286" cy="${y(139)}" r="8.5" fill="${C.d}"/>` + lab(286, y(141), "V", 5.6, "#fff") + lab(286, y(153), "VOLUME", 4.6, "#bfeedd");
 for (let i = 0; i < 16; i++) s += key(30 + 35.6*(i%8), i<8?231:262, 22, 22, "d", String(i+1), "", 4);
-s += lab(155, y(279), "STEP : les notes de la mesure", 4.6, "#c9d3df");
+s += lab(155, y(279), "STEP: the notes of the bar", 4.6, "#c9d3df");
 s += key(17,299,12,15,"d","−","") + key(293,299,12,15,"d","+","") + lab(17, y(312), "octave", 4.2, "#c9d3df") + lab(293, y(312), "octave", 4.2, "#c9d3df");
 for (let i = 0; i < 15; i++) {
   const up = i % 2 === 1, x = (up ? 46 : 28) + 35.6*(i>>1), yy = up ? 299 : 339;
   s += key(x, yy, 26, 25, "d", up ? "TRK " + ((i>>1)+1) : "♪", "", 4);
 }
-s += lab(155, y(318), "TRK : la piste · encore : PISTE / SYNTHESE / MIDI · tenu : séquence", 4.6, "#c9d3df");
+s += lab(155, y(318), "TRK: the track · again: TRACK / SYNTH / MIDI · held: sequence", 4.6, "#c9d3df");
 document.getElementById("panel").innerHTML = s;
 }
 </script>
